@@ -3,6 +3,8 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.pipeline import Pipeline
 from sklearn.impute import SimpleImputer
 from sklearn.model_selection import StratifiedKFold, cross_val_score
+from sklearn.preprocessing import OneHotEncoder
+from sklearn.compose import ColumnTransformer
 
 df_treino_original = pd.read_csv("train.csv")
 df_teste_original = pd.read_csv("test.csv")
@@ -13,7 +15,6 @@ def limpeza_de_dados(df):
     df["Family_size"] = df["SibSp"] + df["Parch"] + 1
     df["Alone"] = (df["Family_size"] == 1).astype(int)
     df = df.drop(columns = ["SibSp", "Parch"])
-    df = pd.get_dummies(df, columns = ["Embarked"], dtype=int)
     return df
 
 df_treino = limpeza_de_dados(df_treino_original)
@@ -26,7 +27,11 @@ X_test = df_teste
 cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=67)
 
 pipe_1 = Pipeline([
-    ("media", SimpleImputer(strategy="median")),
+    ("transformar", ColumnTransformer([
+        ("mediana", SimpleImputer(strategy="median"), ["Age", "Fare", "Family_size", "Alone"]),
+        ("categorias", Pipeline([
+        ("moda", SimpleImputer(strategy="most_frequent")),
+        ("ohe", OneHotEncoder(handle_unknown="ignore"))]), ["Sex", "Embarked", "Alone"])])),
     ("rfc", RandomForestClassifier(n_estimators=300, random_state=67, max_depth=14, min_samples_leaf=8))])
 
 pipe_1.fit(X_train, Y_train)
