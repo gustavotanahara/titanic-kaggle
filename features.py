@@ -7,5 +7,5 @@ def limpeza_de_dados(df):
     df["Alone"] = (df["Family_size"] == 1).astype(int)
     df = df.drop(columns = ["SibSp", "Parch"])
     X_train = df.drop(columns = "Survived", errors="ignore" )
-    Y_train = df.get("Survived", erros="ignore")
+    Y_train = df["Survived"] if "Survived" in df.columns else None
     return X_train, Y_train
