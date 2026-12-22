@@ -1,6 +1,6 @@
 # titanic-kaggle
 
-Score using Linear Regression without applying feature engineering: **0.758**
+Score using Logistic Regression without applying feature engineering: **0.758**
 
 Score after using a Random Forest Classifier model and applying feature engineering techniques: **0.777**
 
