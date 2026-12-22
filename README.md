@@ -1,5 +1,8 @@
 # titanic-kaggle
 
+### Project in Streamlit
+https://gustavotanahara-titanic-kaggle-app-h1gpof.streamlit.app/
+
 ## Objective:
 Try to predict whether or not a passenger of the Titanic survived based on data such as Age, Sex and etc...
 
