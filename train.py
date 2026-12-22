@@ -6,10 +6,13 @@ from sklearn.model_selection import StratifiedKFold, cross_val_score
 from sklearn.preprocessing import OneHotEncoder
 from sklearn.compose import ColumnTransformer
 import joblib
+import pandas as pd
 
 SEED = 1
 
-X_treino, Y_treino = limpeza_de_dados()
+df = pd.read_csv("train.csv")
+
+X_treino, Y_treino = limpeza_de_dados(df)
 
 cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=SEED)
 

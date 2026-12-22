@@ -35,3 +35,72 @@ st.dataframe(X_teste)
 
 st.title("Probabilidade de sobrevivencia:")
 st.dataframe(series_prob)
+
+st.title("Crie um passageiro para ver sua probabilidade de sobrevivencia:")
+
+with st.form("titanic_form"):
+
+    Pclass = st.selectbox(
+        "Passenger Class",
+        [1, 2, 3]
+    )
+
+    Sex = st.selectbox(
+        "Sex",
+        ["male", "female"]
+    )
+
+    Age = st.number_input(
+        "Age",
+        min_value=0.0,
+        max_value=100.0,
+        value=30.0,
+        step= 1.0
+    )
+
+    SibSp = st.number_input(
+        "Siblings/Spouses Aboard",
+        min_value=0,
+        step=1
+    )
+
+    Parch = st.number_input(
+        "Parents/Children Aboard",
+        min_value=0,
+        step=1
+    )
+
+    Fare = st.number_input(
+        "Fare",
+        min_value=0.0,
+        value=32.20
+    )
+
+    Embarked = st.selectbox(
+        "Embarked",
+        ["C", "Q", "S"]
+    )
+
+    submitted = st.form_submit_button("Predict")
+
+    df = pd.DataFrame({
+    "Pclass": [Pclass],
+    "Sex": [Sex],
+    "Age": [Age],
+    "SibSp": [SibSp],
+    "Parch": [Parch],
+    "Fare": [Fare],
+    "Embarked": [Embarked]
+})
+    X, _ = limpeza_de_dados(df)
+    X_prev = modelo.predict(X)
+    X_prob = pd.DataFrame(modelo.predict_proba(X))
+    X_prob = X_prob.rename(columns={0: "Não sobreviveu", 1: "Sobreviveu"})
+if submitted:
+    st.dataframe(X_prob)
+    st.title("A previsão do modelo:")
+
+    st.markdown(
+    f"<h2 style='text-align: center;'> {X_prev}</h2>",
+    unsafe_allow_html=True
+)
