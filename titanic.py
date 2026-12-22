@@ -28,7 +28,7 @@ cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=67)
 
 pipe_1 = Pipeline([
     ("transformar", ColumnTransformer([
-        ("mediana", SimpleImputer(strategy="median"), ["Age", "Fare", "Family_size", "Alone"]),
+        ("mediana", SimpleImputer(strategy="median"), ["Age", "Fare", "Family_size", "Pclass"]),
         ("categorias", Pipeline([
         ("moda", SimpleImputer(strategy="most_frequent")),
         ("ohe", OneHotEncoder(handle_unknown="ignore"))]), ["Sex", "Embarked", "Alone"])])),
