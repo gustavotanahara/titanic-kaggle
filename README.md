@@ -13,7 +13,7 @@ Started using a Random Forest Classifier model, applied One-Hot Encoding to the 
 
 The "Sex" feature was encoded as 0 for male and 1 for female.
 
-The overall cross-validation score was pretty decent, with values around **0.813**.
+The overall cross-validation score was pretty decent, with values around **0.815**.
 
 ## What I learned:
 
