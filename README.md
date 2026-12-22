@@ -1,5 +1,8 @@
 # titanic-kaggle
 
+## Objetive:
+Try to predict whether or not a passenger of the Titanic survived based on data such as Age, Sex and etc...
+
 Score using Logistic Regression without applying feature engineering: **0.758**
 
 Score after using a Random Forest Classifier model and applying feature engineering techniques: **0.777**
